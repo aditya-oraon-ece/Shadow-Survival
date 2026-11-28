@@ -1,0 +1,18 @@
+# Build directories
+build/
+cmake-build-*/
+
+# Executables
+*.exe
+*.dll
+
+# Object files
+*.o
+*.obj
+
+# Debug files
+*.pdb
+
+# IDE files
+.vscode/
+notes.txt
