@@ -37,7 +37,24 @@ int main()
         {
             window.close();
         }
-        
+        float playerX = player.getPosition().x;
+        float playerY = player.getPosition().y;
+        if(playerX < 0.f)
+        {
+            player.setPosition(sf::Vector2f(0.f, playerY));
+        }
+        if(playerX > 1230.f)
+        {
+            player.setPosition(sf::Vector2f(1230.f, playerY));
+        }
+        if(playerY < 0.f)
+        {
+            player.setPosition(sf::Vector2f(playerX, 0.f));
+        }
+        if(playerY > 670.f)
+        {
+            player.setPosition(sf::Vector2f(playerX, 670.f));
+        }
         window.clear(sf::Color(15, 15, 20));
         window.draw(player);
         window.display();
