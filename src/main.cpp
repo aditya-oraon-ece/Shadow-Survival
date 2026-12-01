@@ -8,8 +8,12 @@ int main()
     sf::RectangleShape player(sf::Vector2f(50.f, 50.f));
     player.setPosition(sf::Vector2f(615.f, 335.f));
     player.setFillColor(sf::Color::Cyan);
+    float playerSpeed = 250.f;
+    sf::Clock clock;
     while(window.isOpen())
-    {
+    {   
+        sf::Time elapsedTime = clock.restart();
+        float deltaTime = elapsedTime.asSeconds();
         while (const std::optional event = window.pollEvent())
             {
                 if (event->is<sf::Event::Closed>())
@@ -19,19 +23,19 @@ int main()
             }   
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W))
         {
-            player.move(sf::Vector2f(0.f, -5.f));
+            player.move(sf::Vector2f(0.f, deltaTime * -playerSpeed));
         }
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S))
         {
-            player.move(sf::Vector2f(0.f, 5.f));
+            player.move(sf::Vector2f(0.f, deltaTime * playerSpeed));
         }
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))
         {
-            player.move(sf::Vector2f(-5.f, 0.f));
+            player.move(sf::Vector2f(deltaTime * -playerSpeed, 0.f));
         }
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D))
         {
-            player.move(sf::Vector2f(5.f, 0.f));
+            player.move(sf::Vector2f(deltaTime * playerSpeed, 0.f));
         }
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Escape))
         {
